@@ -89,6 +89,13 @@ code { font: 500 0.88em var(--f-mono); background: var(--chip); padding: 1px 6px
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; align-items: center; }
 .meta { margin-top: 14px; font-size: 13.5px; color: var(--ink-3); }
 .meta b { color: var(--ink-2); font-weight: 600; }
+.byok { margin-top: 12px; display: flex; gap: 9px; align-items: flex-start; max-width: 36em; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.byok svg { flex: none; margin-top: 3px; color: var(--accent); }
+.needs { margin: 12px 0 16px; padding-left: 20px; color: var(--ink-2); }
+.needs li { margin: 4px 0; }
+.provider span a { color: var(--accent); }
+.provider code { overflow-wrap: anywhere; }
+.provider .logo.soft { background: var(--accent-soft); color: var(--accent-2); }
 
 /* the hero drawing: files fall from a download into folder tabs */
 .scene { position: relative; height: 380px; }
@@ -212,6 +219,8 @@ section { padding-block: 72px; }
 .checks li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; border-radius: 6px; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%231b7f52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
 .checks b { color: var(--ink); font-weight: 600; }
 .providers { display: grid; gap: 10px; }
+.providers.wide { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 16px; }
+.providers.wide .provider { background: var(--panel); }
 .provider { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--bench); border: 1px solid var(--line-2); }
 .provider .logo { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font: 700 14px var(--f-display); color: var(--accent-ink); background: var(--accent); }
 .provider .logo.alt { background: var(--ink); color: var(--panel); }
@@ -298,12 +307,13 @@ footer a { color: var(--ink-2); }
       <div>
         <span class="eyebrow">A file sorter for Mac</span>
         <h1 style="margin-top:16px">Your Downloads, <span class="tab">sorted</span> by rules you write in plain words.</h1>
-        <p class="lead">Sorta watches the folders you choose and moves each new file into the right subfolder: product feeds, invoices, screenshots, After Effects packs. Exact checks run on their own. When a rule needs judgment, Claude reads the file.</p>
+        <p class="lead">Sorta watches the folders you choose and moves each new file into the right subfolder: product feeds, invoices, screenshots, After Effects packs. Exact checks run on their own. When a rule needs judgment, Claude, or another model you choose, reads the file.</p>
         <div class="cta">
           <a class="btn primary dl-arm" href="https://github.com/sorta-app/sorta/releases/latest/download/Sorta-mac-arm64.dmg"><svg class="apple"><use href="#apple"/></svg><span>Download for Mac<small>Apple Silicon (M1 and later)</small></span></a>
           <a class="btn dl-x64" href="https://github.com/sorta-app/sorta/releases/latest/download/Sorta-mac-x64.dmg"><span>Intel Mac</span></a>
         </div>
-        <p class="meta"><span class="ver">Free</span> · macOS 13 or later · <a href="https://github.com/sorta-app/sorta">Source on GitHub</a></p>
+        <p class="meta"><b>Free and open source</b> · macOS 13 or later<span class="ver"></span> · <a href="https://github.com/sorta-app/sorta">Source on GitHub</a></p>
+        <p class="byok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg><span>No account, no subscription. AI features run on <a href="#ai">your own key</a>: Claude, OpenAI, OpenRouter or any OpenAI-compatible server. Dictation uses a <a href="https://console.groq.com/keys">Groq key</a>.</span></p>
       </div>
       <div class="scene" aria-hidden="true">
         <div class="drop"><i></i>~/Downloads</div>
@@ -395,7 +405,7 @@ footer a { color: var(--ink-2); }
         <div class="feature rise"><span class="ico green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><h3>Exact copies</h3><p><code>report (1).pdf</code> next to <code>report.pdf</code>? Sorta compares contents, byte for byte, and can send the copy to the Trash.</p></div>
         <div class="feature rise" style="--d:.06s"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Folder report</h3><p>What's in a folder, how old it is, the biggest files, old installers and copies, with a one-click rule for each.</p></div>
         <div class="feature rise" style="--d:.12s"><span class="ico green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><h3>Undo anything</h3><p>Every move shows up in Activity with an Undo, and a batch undoes at once. A file you put back stays where you put it.</p></div>
-        <div class="feature rise"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3>Dictate rules</h3><p>Hold the microphone and say the rule. Transcription goes through Groq's Whisper with your own key.</p></div>
+        <div class="feature rise"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3>Dictate rules</h3><p>Press the microphone and say the rule. Groq's Whisper writes it down, with your own <a href="https://console.groq.com/keys">Groq key</a>.</p></div>
         <div class="feature rise" style="--d:.06s"><span class="ico amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 15l2 2 3-4"/></svg></span><h3>New files, or all of them</h3><p>Each rule sorts only what arrives from now on, or also tidies what's already there. Rules run top to bottom; drag to reorder.</p></div>
         <div class="feature rise" style="--d:.12s"><span class="ico green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><h3>Updates itself</h3><p>New versions arrive from GitHub Releases, checked against their checksum and Sorta's signature, and go in when you quit. Prefer to choose? Turn that off and update by hand.</p></div>
       </div>
@@ -417,23 +427,34 @@ footer a { color: var(--ink-2); }
   </section>
 
   <section id="ai">
-    <div class="wrap split">
+    <div class="wrap">
+    <div class="split">
       <div class="card rise">
         <h3>What Sorta won't do</h3>
         <ul class="checks">
           <li><span><b>Move files out of the folder it watches.</b> Only into its subfolders, or to the Trash. It never deletes anything for good.</span></li>
           <li><span><b>Touch half-finished downloads.</b> <code>.crdownload</code>, <code>.part</code> and hidden files are left alone.</span></li>
           <li><span><b>Send files anywhere without a reason.</b> A file goes to the AI only when a rule asks a question about it, and only after you press Ask, unless you turn on automatic checks.</span></li>
-          <li><span><b>Send your keys anywhere.</b> AI provider keys are encrypted with the macOS Keychain. The Groq dictation key sits in a file only your account can read. All of them stay on your Mac.</span></li>
+          <li><span><b>Send your keys anywhere.</b> Every key, the Groq dictation key too, is encrypted with the macOS Keychain and stays on your Mac. Requests go from your Mac straight to your provider.</span></li>
         </ul>
       </div>
       <div class="card rise" style="--d:.08s">
-        <h3>Bring your own AI</h3>
-        <p>Plain checks need no AI at all. For drafting rules and “Claude decides” questions, choose who answers:</p>
-        <div class="providers">
-          <div class="provider"><span class="logo">A</span><div><b>Anthropic API</b><span>Claude Haiku, Sonnet, Opus or Fable, with your own API key.</span></div></div>
-          <div class="provider"><span class="logo alt">AI</span><div><b>OpenAI-compatible</b><span>OpenRouter, or a model on your Mac with Ollama or LM Studio. Then the app says “AI” instead of “Claude”.</span></div></div>
-        </div>
+        <h3>Free app, your own AI key</h3>
+        <p>Sorta costs nothing and has no account. Checks of names, types, sizes, contents and download sites, exact copies, the folder report and Undo all work without AI. These features need an AI key:</p>
+        <ul class="needs">
+          <li>drafting a rule from your words or from example files,</li>
+          <li>“Claude decides” questions, and subfolders and file names the AI picks,</li>
+          <li>the one-line summaries on the rules list.</li>
+        </ul>
+        <p>Bring a key from any provider below. It bills you for what you use; Sorta takes no cut.</p>
+      </div>
+    </div>
+      <div class="providers wide rise" style="--d:.12s">
+        <div class="provider"><span class="logo">A</span><div><b>Claude (Anthropic API)</b><span>Haiku, Sonnet, Opus or Fable. Get a key at <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>.</span></div></div>
+        <div class="provider"><span class="logo alt">AI</span><div><b>OpenAI</b><span>Choose OpenAI-compatible, then Other, with the address <code>https://api.openai.com/v1</code>. Get a key at <a href="https://platform.openai.com/api-keys">platform.openai.com</a>.</span></div></div>
+        <div class="provider"><span class="logo alt">OR</span><div><b>OpenRouter</b><span>Many models behind one key, ready in Settings. Get a key at <a href="https://openrouter.ai/keys">openrouter.ai</a>.</span></div></div>
+        <div class="provider"><span class="logo soft">⌘</span><div><b>Any OpenAI-compatible server</b><span>Including a model on your own Mac with <a href="https://ollama.com">Ollama</a> or <a href="https://lmstudio.ai">LM Studio</a>: no key, no cost. With these the app says “AI” instead of “Claude”.</span></div></div>
+        <div class="provider"><span class="logo soft">G</span><div><b>Groq, for dictation</b><span>Speaking your rules needs a Groq key: <a href="https://console.groq.com/keys">console.groq.com/keys</a>. Typing them needs nothing.</span></div></div>
       </div>
     </div>
   </section>
@@ -458,8 +479,15 @@ footer a { color: var(--ink-2); }
           <div class="a"><p>Apple menu → About This Mac. If it lists an Apple M-series chip, take the Apple Silicon download; if it lists an Intel processor, take the Intel one.</p></div>
         </details>
         <details class="rise">
-          <summary>Do I need an AI provider?</summary>
-          <div class="a"><p>Only for drafting rules from words and for rules that ask a question. Rules built by hand, from extensions, names, sizes, contents or download sites, run without one.</p></div>
+          <summary>Is Sorta free?</summary>
+          <div class="a"><p>Yes, with no account and no subscription, and its source is on GitHub under the MIT license. The AI features run on your own key, so your AI provider bills you directly for what you use. A model on your own Mac (Ollama or LM Studio) costs nothing.</p></div>
+        </details>
+        <details class="rise">
+          <summary>Do I need an AI key?</summary>
+          <div class="a">
+            <p>Only for the AI features: drafting rules from words or example files, “Claude decides” questions, subfolders and names the AI picks, and rule summaries. Rules built by hand, from extensions, names, sizes, contents or download sites, run without one.</p>
+            <p>Any of these works: Claude (<a href="https://platform.claude.com/settings/keys">Anthropic API key</a>), <a href="https://platform.openai.com/api-keys">OpenAI</a>, <a href="https://openrouter.ai/keys">OpenRouter</a>, or another OpenAI-compatible server. Add it in Settings → AI provider. Dictation needs a separate <a href="https://console.groq.com/keys">Groq key</a>, in Settings → Dictation.</p>
+          </div>
         </details>
         <details class="rise">
           <summary>Where does Sorta keep my rules?</summary>
@@ -477,7 +505,7 @@ footer a { color: var(--ink-2); }
     <div class="wrap">
       <img class="icon" src="icon.png" alt="" width="112" height="112">
       <h2>Let your Downloads sort themselves.</h2>
-      <p>Free for macOS 13 Ventura or later. <span class="ver2"></span></p>
+      <p>Free for macOS 13 Ventura or later. AI features use your own key. <span class="ver2"></span></p>
       <div class="cta">
         <a class="btn primary dl-arm" href="https://github.com/sorta-app/sorta/releases/latest/download/Sorta-mac-arm64.dmg"><svg class="apple"><use href="#apple"/></svg><span>Download for Apple Silicon</span></a>
         <a class="btn dl-x64" href="https://github.com/sorta-app/sorta/releases/latest/download/Sorta-mac-x64.dmg"><span>Download for Intel</span></a>
@@ -626,7 +654,7 @@ footer a { color: var(--ink-2); }
     .then((rel) => {
       if (!rel || !rel.tag_name) return;
       const v = rel.tag_name.replace(/^v/, ""), size = (name) => { const a = (rel.assets || []).find((x) => x.name === name); return a ? Math.round(a.size / 1048576) + " MB" : ""; };
-      document.querySelectorAll(".ver").forEach((el) => { el.textContent = "Version " + v; });
+      document.querySelectorAll(".ver").forEach((el) => { el.textContent = " · Version " + v; });
       const v2 = document.querySelector(".ver2"); if (v2) v2.textContent = "Version " + v + ", " + new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) + ".";
       const arm = size("Sorta-mac-arm64.dmg"), x64 = size("Sorta-mac-x64.dmg");
       if (arm) document.querySelectorAll(".dl-arm").forEach((a) => a.title = "Sorta " + v + " for Apple Silicon, " + arm);
